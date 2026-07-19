@@ -81,26 +81,64 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Universes" },
       { property: "og:site_name", content: "Universes" },
       { property: "og:type", content: "website" },
-      { property: "og:locale", content: "en_US" },
+      { property: "og:locale", content: "en_BD" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@universesofficial" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "Universes — Share Your Experience | Leave a Review" },
-      { property: "og:title", content: "Universes — Share Your Experience | Leave a Review" },
-      { name: "twitter:title", content: "Universes — Share Your Experience | Leave a Review" },
-      { name: "description", content: "Leave a quick review for Universes, Bangladesh's premium menswear brand. Rate us on Google or Facebook — your feedback shapes our craft." },
-      { property: "og:description", content: "Leave a quick review for Universes, Bangladesh's premium menswear brand. Rate us on Google or Facebook — your feedback shapes our craft." },
-      { name: "twitter:description", content: "Leave a quick review for Universes, Bangladesh's premium menswear brand. Rate us on Google or Facebook — your feedback shapes our craft." },
-      { property: "og:image", content: "https://reviewuniverses.lovable.app/__l5e/assets-v1/55136936-2fcc-4758-9792-a7bc80ddd1a3/universes-logo.jpg" },
+      { title: "Universes Bangladesh | Premium Men's Fashion & Customer Reviews" },
+      {
+        property: "og:title",
+        content: "Universes Bangladesh | Premium Men's Fashion & Customer Reviews",
+      },
+      {
+        name: "twitter:title",
+        content: "Universes Bangladesh | Premium Men's Fashion & Customer Reviews",
+      },
+      {
+        name: "description",
+        content:
+          "Share your Universes review and discover premium men's fashion in Bangladesh. Follow new arrivals, exclusive drops, and VIP updates from Universes RAW.",
+      },
+      {
+        name: "keywords",
+        content:
+          "premium menswear Bangladesh, men's fashion Dhaka, Universes RAW, imported clothing Bangladesh, men's shoes Bangladesh, VIP fashion updates",
+      },
+      {
+        property: "og:description",
+        content:
+          "Share your Universes review and discover premium men's fashion in Bangladesh. Follow new arrivals, exclusive drops, and VIP updates from Universes RAW.",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Share your Universes review and discover premium men's fashion in Bangladesh. Follow new arrivals, exclusive drops, and VIP updates from Universes RAW.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://reviewuniverses.lovable.app/__l5e/assets-v1/55136936-2fcc-4758-9792-a7bc80ddd1a3/universes-logo.jpg",
+      },
       { property: "og:image:width", content: "1080" },
       { property: "og:image:height", content: "1080" },
       { property: "og:image:alt", content: "Universes — Your Lifestyle & Your Rules" },
-      { name: "twitter:image", content: "https://reviewuniverses.lovable.app/__l5e/assets-v1/55136936-2fcc-4758-9792-a7bc80ddd1a3/universes-logo.jpg" },
+      {
+        name: "twitter:image",
+        content:
+          "https://reviewuniverses.lovable.app/__l5e/assets-v1/55136936-2fcc-4758-9792-a7bc80ddd1a3/universes-logo.jpg",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/jpeg", href: "/__l5e/assets-v1/55136936-2fcc-4758-9792-a7bc80ddd1a3/universes-logo.jpg" },
-      { rel: "apple-touch-icon", href: "/__l5e/assets-v1/55136936-2fcc-4758-9792-a7bc80ddd1a3/universes-logo.jpg" },
+      {
+        rel: "icon",
+        type: "image/jpeg",
+        href: "/__l5e/assets-v1/55136936-2fcc-4758-9792-a7bc80ddd1a3/universes-logo.jpg",
+      },
+      {
+        rel: "apple-touch-icon",
+        href: "/__l5e/assets-v1/55136936-2fcc-4758-9792-a7bc80ddd1a3/universes-logo.jpg",
+      },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -123,6 +161,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               sameAs: [
                 "https://facebook.com/universesofficial",
                 "https://instagram.com/universesraw",
+                "https://whatsapp.com/channel/0029VbBtSxG3WHTQEWeNoO2c",
               ],
             },
             {
@@ -138,11 +177,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               },
             },
             {
-              "@type": "LocalBusiness",
+              "@type": "ClothingStore",
               name: "Universes",
               image: "https://universesraw.com/og-image.jpg",
               url: "https://universesraw.com",
-              address: { "@type": "PostalAddress", addressCountry: "BD" },
+              description:
+                "Premium imported men's clothing, footwear, and fashion accessories in Bangladesh.",
+              email: "info@universesraw.com",
+              telephone: "+8801805205867",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "House 9, Sonargaon Janapath, Uttara Sector 13",
+                addressLocality: "Dhaka",
+                postalCode: "1230",
+                addressCountry: "BD",
+              },
+              areaServed: { "@type": "Country", name: "Bangladesh" },
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: "+8801805205867",
+                contactType: "customer service",
+                availableLanguage: ["English", "Bengali"],
+              },
               priceRange: "$$$",
             },
           ],
