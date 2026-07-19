@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useRef, useState } from "react";
+import { trackFacebookEvent } from "../lib/facebook-pixel";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -243,6 +244,14 @@ function ReviewHub() {
         : label.includes("WhatsApp")
           ? "WhatsApp"
           : "Facebook";
+
+      const eventName = destination === "WhatsApp" ? "Contact" : "Lead";
+      trackFacebookEvent(eventName, {
+        content_name: label,
+        content_category: destination === "WhatsApp" ? "Contact" : "Review",
+        destination,
+      });
+
       setToast(`Thanks! Opening ${destination}…`);
       launchConfetti();
       setTimeout(() => setToast(null), 2200);
