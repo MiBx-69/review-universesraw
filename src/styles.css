@@ -5,11 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -24,36 +23,30 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
-  --font-display: "Bebas Neue", "Impact", sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
-  --radius: 1rem;
-  /* Dark by default — luxury menswear */
-  --background: oklch(0.06 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.11 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.55 0.22 27); /* premium red #C1121F */
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.14 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.14 0 0);
-  --muted-foreground: oklch(0.72 0 0);
-  --accent: oklch(0.16 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --ring: oklch(0.55 0.22 27);
-
-  --gradient-hero: radial-gradient(
-    1000px 600px at 50% -10%,
-    oklch(0.55 0.22 27 / 0.28),
-    transparent 60%
-  );
-  --gradient-red: linear-gradient(135deg, oklch(0.58 0.24 27), oklch(0.42 0.2 27));
-  --shadow-red: 0 20px 60px -20px oklch(0.55 0.22 27 / 0.55);
-  --shadow-elevated: 0 30px 60px -30px oklch(0 0 0 / 0.9);
+  --radius: 12px;
+  --background: #121213;
+  --foreground: #f3f0ea;
+  --card: #18181a;
+  --card-foreground: #f3f0ea;
+  --primary: #c1121f;
+  --primary-foreground: #f3f0ea;
+  --secondary: #232327;
+  --secondary-foreground: #f3f0ea;
+  --muted: #232327;
+  --muted-foreground: #bab4aa;
+  --text-subtle: #9c968d;
+  --accent: #232327;
+  --accent-foreground: #f3f0ea;
+  --border: rgba(243, 240, 234, 0.11);
+  --border-strong: rgba(243, 240, 234, 0.22);
+  --ring: #c1121f;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -66,232 +59,22 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: var(--font-body);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    background-image: var(--gradient-hero);
-    background-repeat: no-repeat;
-  }
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
-    letter-spacing: 0.02em;
-  }
-}
-
-@utility btn-review {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  width: 100%;
-  padding: 1.15rem 1.25rem;
-  border-radius: 1rem;
-  font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: 0.01em;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.3s ease,
-    background 0.3s ease;
-  overflow: hidden;
-  will-change: transform;
-  -webkit-tap-highlight-color: transparent;
-}
-@utility btn-review-primary {
-  background: var(--gradient-red);
-  color: white;
-  box-shadow: var(--shadow-red);
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 26px 70px -20px oklch(0.55 0.22 27 / 0.7);
-  }
-  &:active {
-    transform: translateY(0) scale(0.985);
-  }
-}
-@utility btn-review-outline {
-  background: oklch(0.11 0 0);
-  color: var(--color-foreground);
-  border: 1px solid oklch(1 0 0 / 0.14);
-  box-shadow: var(--shadow-elevated);
-  &:hover {
-    transform: translateY(-2px);
-    border-color: oklch(1 0 0 / 0.28);
-    background: oklch(0.14 0 0);
-  }
-  &:active {
-    transform: translateY(0) scale(0.985);
-  }
-}
-@utility site-brand {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: min(26rem, calc(100vw - 2.5rem));
-  height: clamp(7.5rem, 24vw, 9rem);
-  overflow: hidden;
-  border: 1px solid oklch(0.55 0.22 27 / 0.75);
-  border-radius: 1.125rem;
-  background: #000;
-  box-shadow:
-    0 22px 60px -28px oklch(0 0 0 / 0.95),
-    0 0 0 4px oklch(0.55 0.22 27 / 0.14);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      0 25px 65px -28px oklch(0 0 0 / 0.95),
-      0 0 0 4px oklch(0.55 0.22 27 / 0.25);
-  }
-}
-@utility vip-cta {
-  padding: 1.125rem;
-  border: 1px solid oklch(0.75 0.14 150 / 0.35);
-  border-radius: 1.25rem;
-  background: linear-gradient(135deg, oklch(0.16 0.04 150), oklch(0.1 0.01 150));
-  box-shadow: 0 20px 50px -34px oklch(0.65 0.17 150 / 0.85);
-}
-@utility vip-icon {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 9999px;
-  color: white;
-  background: #25d366;
-  box-shadow: 0 8px 20px -8px #25d366;
-}
-@utility btn-vip {
-  position: relative;
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  overflow: hidden;
-  padding: 0.825rem 1rem;
-  border-radius: 0.875rem;
-  color: white;
-  font-size: 0.875rem;
-  font-weight: 700;
-  background: #25d366;
-  box-shadow: 0 12px 26px -16px #25d366;
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
-  -webkit-tap-highlight-color: transparent;
-  &:hover {
-    transform: translateY(-2px);
-    background: #20bd5b;
-    box-shadow: 0 16px 32px -14px #25d366;
-  }
-  &:active {
-    transform: translateY(0) scale(0.985);
-  }
-}
-@utility whatsapp-widget {
-  position: fixed;
-  z-index: 30;
-  right: max(1.25rem, env(safe-area-inset-right));
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  color: white;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-}
-@utility whatsapp-widget-label {
-  padding: 0.6rem 0.8rem;
-  border: 1px solid oklch(1 0 0 / 0.12);
-  border-radius: 9999px;
-  color: var(--color-foreground);
-  background: oklch(0.13 0 0 / 0.95);
-  box-shadow: 0 12px 28px -16px oklch(0 0 0 / 0.95);
-  font-size: 0.75rem;
-  font-weight: 700;
-  opacity: 0;
-  transform: translateX(0.5rem);
-  pointer-events: none;
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-@utility whatsapp-widget-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border: 3px solid oklch(0.06 0 0 / 0.8);
-  border-radius: 9999px;
-  color: white;
-  background: #25d366;
-  box-shadow: 0 16px 35px -15px #25d366;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
-}
-.whatsapp-widget:hover .whatsapp-widget-label,
-.whatsapp-widget:focus-visible .whatsapp-widget-label {
-  opacity: 1;
-  transform: translateX(0);
-}
-.whatsapp-widget:hover .whatsapp-widget-icon,
-.whatsapp-widget:focus-visible .whatsapp-widget-icon {
-  transform: translateY(-2px) scale(1.04);
-  background: #20bd5b;
-}
-@media (max-width: 640px) {
-  .whatsapp-widget-label {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-@utility social-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 9999px;
-  background: oklch(0.11 0 0);
-  border: 1px solid oklch(1 0 0 / 0.12);
-  color: var(--color-foreground);
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    background 0.25s ease;
-  -webkit-tap-highlight-color: transparent;
-  &:hover {
-    transform: translateY(-2px);
-    border-color: var(--color-primary);
-    background: oklch(0.14 0 0);
-  }
-  &:active {
-    transform: scale(0.94);
   }
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
+
 @utility animate-fade-up {
-  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: fade-up 320ms var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

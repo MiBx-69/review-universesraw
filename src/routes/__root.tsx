@@ -7,24 +7,26 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { Analytics } from "@vercel/analytics/next";
+import { Analytics } from "@vercel/analytics/react";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";import { META_PIXEL_ID } from "../lib/facebook-pixel";
+import { reportLovableError } from "../lib/lovable-error-reporting";
+import { META_PIXEL_ID } from "../lib/facebook-pixel";
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h1 className="font-serif text-6xl text-foreground">404</h1>
+        <h2 className="mt-4 text-xl font-medium text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          The page you are looking for does not exist or has been moved.
         </p>
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-[#a90f1b]"
           >
             Go home
           </Link>
@@ -44,11 +46,11 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+        <h1 className="text-xl font-medium tracking-tight text-foreground">
+          This page did not load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Something went wrong on our end. Try refreshing or head back home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -56,13 +58,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-[#a90f1b]"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-secondary px-4 text-sm font-medium text-foreground transition-colors hover:bg-[#2a2a2e]"
           >
             Go home
           </a>
@@ -77,73 +79,67 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#000000" },
-      { name: "author", content: "Universes" },
-      { property: "og:site_name", content: "Universes" },
+      { name: "theme-color", content: "#121213" },
+      { name: "color-scheme", content: "dark" },
+      { name: "author", content: "Universes RAW" },
+      { property: "og:site_name", content: "Universes RAW" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_BD" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@universesofficial" },
+      { name: "twitter:site", content: "@universesraw" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
-      { title: "Universes Bangladesh | Premium Men's Fashion & Customer Reviews" },
+      { title: "Universes RAW | Customer Reviews & VIP Channel — Dhaka" },
       {
         property: "og:title",
-        content: "Universes Bangladesh | Premium Men's Fashion & Customer Reviews",
+        content: "Universes RAW | Customer Reviews & VIP Channel — Dhaka",
       },
       {
         name: "twitter:title",
-        content: "Universes Bangladesh | Premium Men's Fashion & Customer Reviews",
+        content: "Universes RAW | Customer Reviews & VIP Channel — Dhaka",
       },
       {
         name: "description",
         content:
-          "Share your Universes review and discover premium men's fashion in Bangladesh. Follow new arrivals, exclusive drops, and VIP updates from Universes RAW.",
+          "Leave a verified review for Universes RAW on Google, Judge.me, or Facebook. Join our WhatsApp VIP channel for imported menswear and footwear drops in Bangladesh.",
       },
       {
         name: "keywords",
         content:
-          "premium menswear Bangladesh, men's fashion Dhaka, Universes RAW, imported clothing Bangladesh, men's shoes Bangladesh, VIP fashion updates",
+          "Universes RAW reviews, Universes Bangladesh, premium menswear Dhaka, imported men's clothing Bangladesh, men's shoes Dhaka, Judge.me Universes, Uttara menswear",
       },
       {
         property: "og:description",
         content:
-          "Share your Universes review and discover premium men's fashion in Bangladesh. Follow new arrivals, exclusive drops, and VIP updates from Universes RAW.",
+          "Leave a verified review for Universes RAW on Google, Judge.me, or Facebook. Join our WhatsApp VIP channel for imported menswear and footwear drops in Bangladesh.",
       },
       {
         name: "twitter:description",
         content:
-          "Share your Universes review and discover premium men's fashion in Bangladesh. Follow new arrivals, exclusive drops, and VIP updates from Universes RAW.",
+          "Leave a verified review for Universes RAW on Google, Judge.me, or Facebook. Join our WhatsApp VIP channel for imported menswear and footwear drops in Bangladesh.",
       },
       {
         property: "og:image",
-        content:
-          "https://reviewuniverses.lovable.app/__l5e/assets-v1/55136936-2fcc-4758-9792-a7bc80ddd1a3/universes-logo.jpg",
+        content: "https://review.universesraw.com/og-image.jpg",
       },
+      { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "1080" },
       { property: "og:image:height", content: "1080" },
-      { property: "og:image:alt", content: "Universes — Your Lifestyle & Your Rules" },
+      { property: "og:image:alt", content: "Universes RAW — Your Lifestyle & Your Rules" },
       {
         name: "twitter:image",
-        content:
-          "https://reviewuniverses.lovable.app/__l5e/assets-v1/55136936-2fcc-4758-9792-a7bc80ddd1a3/universes-logo.jpg",
+        content: "https://review.universesraw.com/og-image.jpg",
       },
+      { name: "twitter:image:alt", content: "Universes RAW — Your Lifestyle & Your Rules" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      {
-        rel: "icon",
-        type: "image/jpeg",
-        href: "/__l5e/assets-v1/55136936-2fcc-4758-9792-a7bc80ddd1a3/universes-logo.jpg",
-      },
-      {
-        rel: "apple-touch-icon",
-        href: "/__l5e/assets-v1/55136936-2fcc-4758-9792-a7bc80ddd1a3/universes-logo.jpg",
-      },
+      { rel: "icon", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/logo.jpg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap",
       },
     ],
     scripts: [
@@ -158,20 +154,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             {
               "@type": "Organization",
               "@id": "https://universesraw.com/#organization",
-              name: "Universes",
+              name: "Universes RAW",
+              alternateName: "Universes",
               url: "https://universesraw.com",
+              logo: "https://review.universesraw.com/logo.jpg",
               slogan: "Your Lifestyle & Your Rules",
               sameAs: [
-                "https://facebook.com/universesofficial",
+                "https://www.facebook.com/universesofficial",
                 "https://instagram.com/universesraw",
                 "https://whatsapp.com/channel/0029VbBtSxG3WHTQEWeNoO2c",
+                "https://g.page/r/CeITWm24ecqOEAE/review",
+                "https://judge.me/product_reviews/522aa40b-da4c-48d3-9900-f80e42ddad3c/new?store-review-only=true&source=shareable-link",
               ],
             },
             {
               "@type": "WebSite",
               "@id": "https://universesraw.com/#website",
               url: "https://universesraw.com",
-              name: "Universes",
+              name: "Universes RAW",
               publisher: { "@id": "https://universesraw.com/#organization" },
               potentialAction: {
                 "@type": "SearchAction",
@@ -180,9 +180,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               },
             },
             {
+              "@type": "WebPage",
+              "@id": "https://review.universesraw.com/#webpage",
+              url: "https://review.universesraw.com/",
+              name: "Universes RAW | Customer Reviews & VIP Channel",
+              description:
+                "Official review hub for Universes RAW customers in Bangladesh across Google, Judge.me, and Facebook.",
+              isPartOf: { "@id": "https://universesraw.com/#website" },
+              about: { "@id": "https://universesraw.com/#organization" },
+              inLanguage: "en-BD",
+            },
+            {
               "@type": "ClothingStore",
-              name: "Universes",
-              image: "https://universesraw.com/og-image.jpg",
+              "@id": "https://universesraw.com/#store",
+              name: "Universes RAW",
+              image: "https://review.universesraw.com/og-image.jpg",
               url: "https://universesraw.com",
               description:
                 "Premium imported men's clothing, footwear, and fashion accessories in Bangladesh.",
@@ -246,7 +258,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
       >
         Skip to content
       </a>
