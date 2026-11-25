@@ -53,8 +53,9 @@ export const Route = createFileRoute("/")({
 
 const STORE_URL = "https://universesraw.com";
 const GOOGLE_REVIEW_URL = "https://g.page/r/CeITWm24ecqOEAE/review";
-const FACEBOOK_REVIEW_URL =
+const FACEBOOK_REVIEW_DESKTOP_URL =
   "https://www.facebook.com/universesofficial/reviews/?id=100092076956229&sk=reviews";
+const FACEBOOK_REVIEW_MOBILE_URL = "https://fb.com/universesofficial";
 const JUDGEME_REVIEW_URL =
   "https://judge.me/product_reviews/522aa40b-da4c-48d3-9900-f80e42ddad3c/new?store-review-only=true&source=shareable-link";
 const WHATSAPP_VIP_URL = "https://whatsapp.com/channel/0029VbBtSxG3WHTQEWeNoO2c";
@@ -212,11 +213,27 @@ function WhatsAppMark() {
   );
 }
 
+function isMobileDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const uaDataMobile = (navigator as Navigator & { userAgentData?: { mobile?: boolean } })
+    .userAgentData?.mobile;
+  if (uaDataMobile) return true;
+  const isMobileUa = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent,
+  );
+  const isIpadOs = navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent);
+  return isMobileUa || isIpadOs;
+}
+
 function ReviewHub() {
   const [toast, setToast] = useState<string | null>(null);
+  const [facebookReviewUrl, setFacebookReviewUrl] = useState(FACEBOOK_REVIEW_DESKTOP_URL);
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    if (isMobileDevice()) {
+      setFacebookReviewUrl(FACEBOOK_REVIEW_MOBILE_URL);
+    }
     return () => {
       if (timerRef.current) window.clearTimeout(timerRef.current);
     };
@@ -372,7 +389,7 @@ function ReviewHub() {
 
             {/* Facebook Recommendations */}
             <a
-              href={FACEBOOK_REVIEW_URL}
+              href={facebookReviewUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Leave a Facebook recommendation for Universes RAW"
