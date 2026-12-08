@@ -56,6 +56,7 @@ const GOOGLE_REVIEW_URL = "https://g.page/r/CeITWm24ecqOEAE/review";
 const FACEBOOK_REVIEW_DESKTOP_URL =
   "https://www.facebook.com/universesofficial/reviews/?id=100092076956229&sk=reviews";
 const FACEBOOK_REVIEW_MOBILE_URL = "https://fb.com/universesofficial";
+const FACEBOOK_GROUP_URL = "https://www.facebook.com/groups/640375913406782";
 const JUDGEME_REVIEW_URL =
   "https://judge.me/product_reviews/522aa40b-da4c-48d3-9900-f80e42ddad3c/new?store-review-only=true&source=shareable-link";
 const WHATSAPP_VIP_URL = "https://whatsapp.com/channel/0029VbBtSxG3WHTQEWeNoO2c";
@@ -185,6 +186,27 @@ function FacebookMark() {
   );
 }
 
+function FacebookGroupMark() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" />
+      <circle cx="17" cy="9" r="2.3" />
+      <path d="M16.5 13.7c2.7.1 4.5 1.9 4.5 4.3" />
+    </svg>
+  );
+}
+
 function InstagramMark() {
   return (
     <svg
@@ -246,12 +268,15 @@ function ReviewHub() {
         ? "Judge.me"
         : label.includes("WhatsApp")
           ? "WhatsApp"
-          : "Facebook";
+          : label.includes("Group")
+            ? "Facebook Group"
+            : "Facebook";
 
     const eventName = destination === "WhatsApp" ? "Contact" : "Lead";
     trackFacebookEvent(eventName, {
       content_name: label,
-      content_category: destination === "WhatsApp" ? "Contact" : "Review",
+      content_category:
+        destination === "WhatsApp" ? "Contact" : destination === "Facebook Group" ? "Community" : "Review",
       destination,
     });
 
@@ -475,6 +500,40 @@ function ReviewHub() {
                   <WhatsAppMark />
                 </span>
                 <span>Message team</span>
+              </span>
+              <ArrowUpRight
+                className="h-4 w-4 text-[var(--text-subtle)]"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+            </a>
+          </aside>
+
+          {/* Facebook Review Group */}
+          <aside
+            aria-labelledby="group-title"
+            className="flex flex-col justify-between rounded-2xl border border-border bg-card p-4 sm:col-span-2"
+          >
+            <div>
+              <p className="font-mono text-xs text-[var(--text-subtle)]">Review group</p>
+              <h2 id="group-title" className="mt-1 text-sm font-medium text-foreground">
+                Share your experience with other customers
+              </h2>
+            </div>
+
+            <a
+              href={FACEBOOK_GROUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Join the Universes Review Group on Facebook"
+              onClick={() => onLaunch("Join the Universes Review Group on Facebook")}
+              className="mt-3 inline-flex h-10 w-full items-center justify-between rounded-lg border border-border bg-secondary px-3 text-xs font-medium text-foreground transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--border-strong)] hover:bg-[#2a2a2e] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span className="flex items-center gap-2">
+                <span className="text-muted-foreground">
+                  <FacebookGroupMark />
+                </span>
+                <span>Join Facebook Review Group</span>
               </span>
               <ArrowUpRight
                 className="h-4 w-4 text-[var(--text-subtle)]"
